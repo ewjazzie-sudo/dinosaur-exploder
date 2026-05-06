@@ -74,7 +74,7 @@ public class GameData {
   }
 
   // Getter and setter for the selected difficulty
-  public static GameMode getSelectedDifficulty() {
+  public static GameMode getSelectedDifficulty() { //Return here
     return selectedDifficulty;
   }
 

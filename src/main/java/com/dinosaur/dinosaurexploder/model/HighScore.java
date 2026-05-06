@@ -15,12 +15,14 @@ public class HighScore implements Serializable {
 
   public HighScore() {
     this.highScores = new HashMap<>();
+    this.highScores.put(GameMode.EASY.name(), 0); //Initialises highscore of easy mode as 0
     this.highScores.put(GameMode.NORMAL.name(), 0);
     this.highScores.put(GameMode.EXPERT.name(), 0);
   }
 
   public HighScore(Map<String, Integer> scores) {
     this.highScores = new HashMap<>(scores);
+    this.highScores.putIfAbsent(GameMode.EASY.name(), 0); //Sets highscore to 0 if there is no other highscore for easy in the hash map
     this.highScores.putIfAbsent(GameMode.NORMAL.name(), 0);
     this.highScores.putIfAbsent(GameMode.EXPERT.name(), 0);
   }

@@ -72,8 +72,23 @@ public class ShipSelectionMenu extends FXGLMenu {
         MenuHelper.createTitleFlow(
             languageManager.getTranslation("select_ship"), getAppWidth() * 0.8);
 
+    int easyModeScore = GameData.getHighScore(GameMode.EASY);
     int normalModeScore = GameData.getHighScore(GameMode.NORMAL);
     int expertModeScore = GameData.getHighScore(GameMode.EXPERT);
+
+    var easyHighScore =
+            getUIFactoryService()
+                    .newText(
+                            (languageManager.getTranslation("high_score")
+                                    + " ( "
+                                    + GameMode.EASY.name()
+                                    + " ): "
+                                    + easyModeScore)
+                                    .toUpperCase(),
+                            Color.LIME,
+                            FontType.MONO,
+                            GameConstants.TEXT_SUB_DETAILS);
+
 
     var normalHighScore =
         getUIFactoryService()
@@ -110,7 +125,7 @@ public class ShipSelectionMenu extends FXGLMenu {
                 FontType.MONO,
                 GameConstants.TEXT_SUB_DETAILS);
 
-    VBox headerZone = new VBox(25, titleFlow, normalHighScore, expertHighScore, totalCoins);
+    VBox headerZone = new VBox(25, titleFlow, easyHighScore, normalHighScore, expertHighScore, totalCoins);
     headerZone.setAlignment(Pos.CENTER);
     return headerZone;
   }

@@ -22,8 +22,20 @@ public class LevelManager {
   private double enemySpeed = 1.5;
   private double asteroidsSpawnRate = 1.5;
   private double asteroidsVerticalSpeed = 0.8;
-  private double asteroidsHorizontalSpeed = 0.2;
+  private static final double asteroidsHorizontalSpeed = 0.2;
   private GameMode gameMode = GameMode.NORMAL;
+
+  public void setGameMode(GameMode mode) {
+    gameMode = mode;
+
+    if (currentLevel == 1 && gameMode == GameMode.EASY) {
+      enemiesToDefeat = 3;
+      enemySpawnRate = 0.8;
+
+      asteroidsSpawnRate = 2;
+      asteroidsVerticalSpeed = 0.7;
+    }
+  }
 
   public int getCurrentLevel() {
     return currentLevel;
@@ -68,13 +80,22 @@ public class LevelManager {
 
   public void nextLevel() {
     currentLevel++;
+
+    if (gameMode == GameMode.EASY) {
+      enemiesToDefeat += 3;
+      asteroidsSpawnRate += 0.2;
+      enemySpawnRate = Math.max(0.3, enemySpawnRate * 0.95);
+    }
+    else {
+      enemiesToDefeat += 5;
+      asteroidsSpawnRate += 0.1;
+      enemySpawnRate = Math.max(0.3, enemySpawnRate * 0.9);
+    }
+
     defeatedEnemies = 0;
-    enemiesToDefeat += 5;
     defeatedBosses = 0;
 
-    enemySpawnRate = Math.max(0.3, enemySpawnRate * 0.9);
     enemySpeed += 0.2;
-    asteroidsSpawnRate += 0.1;
   }
 
   public int getEnemiesToDefeat() {
@@ -89,11 +110,4 @@ public class LevelManager {
     return bossesToDefeat;
   }
 
-  public void setGameMode(GameMode mode) {
-    gameMode = mode;
-  }
-
-  public GameMode getGameMode() {
-    return gameMode;
-  }
 }

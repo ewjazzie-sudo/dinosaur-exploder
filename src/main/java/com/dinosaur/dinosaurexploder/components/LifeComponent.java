@@ -11,6 +11,8 @@ import com.almasb.fxgl.entity.component.Component;
 import com.dinosaur.dinosaurexploder.constants.GameConstants;
 import com.dinosaur.dinosaurexploder.interfaces.Life;
 import com.dinosaur.dinosaurexploder.utils.LanguageManager;
+import com.dinosaur.dinosaurexploder.model.GameData;
+import com.dinosaur.dinosaurexploder.constants.GameMode;
 import java.util.ArrayList;
 import java.util.List;
 import javafx.scene.Node;
@@ -27,11 +29,29 @@ public class LifeComponent extends Component implements Life {
   private static final int DEFAULT_MAX_LIVES = 3;
   private static final int DEFAULT_LIVES = 3;
 
+  GameMode currentMode = GameData.getSelectedDifficulty();
+
+  private static final int EASY_MAX_LIVES = 5;
+  private static final int EASY_LIVES = 5;
+
   private Image heart;
   private Image heartLost;
 
-  private int maxLives = DEFAULT_MAX_LIVES;
-  private int currentLives = DEFAULT_LIVES;
+  private int maxLives;
+  private int currentLives;
+
+/*
+  private void setLives() {
+    if (currentMode == GameMode.EASY) {
+      maxLives = EASY_MAX_LIVES;
+      currentLives = EASY_LIVES;
+    }
+    else {
+      maxLives = DEFAULT_MAX_LIVES;
+      currentLives = DEFAULT_LIVES;
+    }
+  }
+*/
 
   // Declaring Lives Text
   private Text lifeText;
@@ -51,7 +71,12 @@ public class LifeComponent extends Component implements Life {
                 Color.RED,
                 GameConstants.TEXT_SIZE_GAME_INFO);
 
-    setMaxLives(DEFAULT_MAX_LIVES);
+    if (currentMode == GameMode.EASY) {
+      setMaxLives(EASY_MAX_LIVES);
+    }
+    else {
+      setMaxLives(DEFAULT_MAX_LIVES);
+    }
     currentLives = maxLives;
 
     // Listen for language changes and update UI automatically

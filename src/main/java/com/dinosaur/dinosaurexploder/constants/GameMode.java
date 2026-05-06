@@ -6,6 +6,7 @@
 package com.dinosaur.dinosaurexploder.constants;
 
 public enum GameMode {
-  NORMAL,
+  EASY,
+  NORMAL, //For each usage of the enum NORMAL, add a variant for easy mode
   EXPERT,
 }

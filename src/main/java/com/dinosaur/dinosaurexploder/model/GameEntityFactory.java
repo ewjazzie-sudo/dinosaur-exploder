@@ -126,12 +126,13 @@ public class GameEntityFactory implements EntityFactory {
   @Spawns("basicEnemyProjectile")
   public Entity newBasicEnemyProjectile(SpawnData data) {
     updateDirection(data);
+    GameMode mode = GameData.getSelectedDifficulty();
     return entityBuilderBase(data, EntityType.ENEMY_PROJECTILE)
         .with(new OffscreenCleanComponent())
         .view(texture(GameConstants.ENEMY_PROJECTILE_IMAGE_FILE, 30, 17))
         .bbox(new HitBox(BoundingShape.box(20, 20)))
         .collidable()
-        .with(new ProjectileComponent(direction, 300))
+        .with((mode == GameMode.EASY) ? new ProjectileComponent(direction, 200) : new ProjectileComponent(direction, 300)) //Slows bullets if on easy mode
         .build();
   }
 
